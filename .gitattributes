@@ -1,0 +1,4 @@
+*.py linguist-detectable=false
+*.sh linguist-detectable=true
+*.css linguist-detectable=true
+*.j2 linguist-detectable=true
