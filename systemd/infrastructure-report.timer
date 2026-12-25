@@ -1,0 +1,11 @@
+[Unit]
+Description=Hourly Linux Infrastructure Health Report
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+AccuracySec=1s
+Unit=infrastructure-report.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=Linux Infrastructure Health Report
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/root/linux-infrastructure-automation
+ExecStart=/root/linux-infrastructure-automation/.venv/bin/python /root/linux-infrastructure-automation/scripts/system-report.py
+UMask=0077
+NoNewPrivileges=true
+StandardOutput=journal
+StandardError=journal

@@ -1,0 +1,58 @@
+---
+- name: Linux Infrastructure Health Check
+  hosts: linux_servers
+  gather_facts: true
+
+  vars:
+    project_dir: "{{ playbook_dir }}/.."
+    python_bin: "{{ project_dir }}/.venv/bin/python"
+
+  tasks:
+    - name: Display system information
+      ansible.builtin.debug:
+        msg:
+          - "Hostname: {{ ansible_facts['hostname'] }}"
+          - "OS: {{ ansible_facts['distribution'] }}"
+          - "Version: {{ ansible_facts['distribution_version'] }}"
+          - "Kernel: {{ ansible_facts['kernel'] }}"
+
+    - name: Execute Bash health check
+      ansible.builtin.command:
+        argv:
+          - /bin/bash
+          - "{{ project_dir }}/scripts/health-check.sh"
+      register: health_check
+      changed_when: false
+
+    - name: Display health check results
+      ansible.builtin.debug:
+        var: health_check.stdout_lines
+
+    - name: Generate JSON and HTML reports
+      ansible.builtin.command:
+        argv:
+          - "{{ python_bin }}"
+          - "{{ project_dir }}/scripts/system-report.py"
+      register: report_result
+
+    - name: Display report generation results
+      ansible.builtin.debug:
+        var: report_result.stdout_lines
+
+    - name: Verify generated reports
+      ansible.builtin.stat:
+        path: "{{ project_dir }}/reports/{{ item }}"
+      loop:
+        - system-report.json
+        - system-report.html
+      register: report_files
+
+    - name: Validate report files
+      ansible.builtin.assert:
+        that:
+          - item.stat.exists
+          - item.stat.size > 0
+        success_msg: "Report verified: {{ item.item }}"
+      loop: "{{ report_files.results }}"
+      loop_control:
+        label: "{{ item.item }}"

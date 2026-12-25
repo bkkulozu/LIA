@@ -1,0 +1,246 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #f1f5f9;
+    color: #334155;
+    font-family: "Segoe UI", Arial, sans-serif;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 24px;
+    line-height: 1.6;
+}
+
+h1 {
+    color: #1e40af;
+    font-size: 32px;
+    letter-spacing: -0.7px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #1e40af;
+    font-size: 22px;
+    margin-top: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+
+.card:nth-child(1) {
+    background: #eff6ff;
+    border-top: 4px solid #3b82f6;
+    color: #2563eb;
+}
+
+.card:nth-child(2) {
+    background: #ecfdf5;
+    border-top: 4px solid #10b981;
+    color: #059669;
+}
+
+.card:nth-child(3) {
+    background: #f5f3ff;
+    border-top: 4px solid #8b5cf6;
+    color: #7c3aed;
+}
+
+.card:nth-child(4) {
+    background: #fffbeb;
+    border-top: 4px solid #f59e0b;
+    color: #d97706;
+}
+
+.value {
+    font-size: 28px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+th {
+    background: #e0e7ff;
+    color: #3730a3;
+    font-size: 14px;
+}
+
+tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+tbody tr:hover {
+    background: #eff6ff;
+}
+
+.OK {
+    color: #059669;
+    font-weight: 600;
+}
+
+.WARNING {
+    color: #d97706;
+    font-weight: 600;
+}
+
+.CRITICAL {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.READ-ONLY {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+pre {
+    background: #ffffff;
+    color: #475569;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #93c5fd;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.progress {
+    background: #e2e8f0;
+    height: 8px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 6px;
+}
+
+.progress-bar.OK {
+    background: #10b981;
+}
+
+.progress-bar.WARNING {
+    background: #f59e0b;
+}
+
+.progress-bar.CRITICAL {
+    background: #ef4444;
+}
+
+.progress-bar.READ-ONLY {
+    background: #60a5fa;
+}
+
+footer {
+    color: #64748b;
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #cbd5e1;
+    font-size: 13px;
+}
+
+/* Security Assessment */
+
+.security-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.security-card {
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+
+.security-card.total {
+    background: #eff6ff;
+    color: #2563eb;
+    border-top: 4px solid #3b82f6;
+}
+
+.security-card.passed {
+    background: #ecfdf5;
+    color: #059669;
+    border-top: 4px solid #10b981;
+}
+
+.security-card.warnings {
+    background: #fffbeb;
+    color: #b45309;
+    border-top: 4px solid #f59e0b;
+}
+
+.security-card.review {
+    background: #f5f3ff;
+    color: #7c3aed;
+    border-top: 4px solid #8b5cf6;
+}
+
+.security-status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.security-status.PASS {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.security-status.WARNING {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.security-status.REVIEW {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.security-table td {
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.audit-note {
+    color: #64748b;
+    font-size: 13px;
+    padding: 12px 0;
+}

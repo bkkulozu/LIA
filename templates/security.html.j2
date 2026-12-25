@@ -1,0 +1,69 @@
+<h2>Security &amp; Compliance</h2>
+
+<p class="audit-note">
+    Read-only security assessment.
+    Recommendations only — no automatic remediation.
+</p>
+
+<div class="security-grid">
+
+    <div class="security-card total">
+        Total Checks
+        <div class="value">
+            {{ report.security.summary.total }}
+        </div>
+    </div>
+
+    <div class="security-card passed">
+        Passed
+        <div class="value">
+            {{ report.security.summary.passed }}
+        </div>
+    </div>
+
+    <div class="security-card warnings">
+        Warnings
+        <div class="value">
+            {{ report.security.summary.warnings }}
+        </div>
+    </div>
+
+    <div class="security-card review">
+        Review
+        <div class="value">
+            {{ report.security.summary.review }}
+        </div>
+    </div>
+
+</div>
+
+<table class="security-table">
+<thead>
+<tr>
+    <th>Security Check</th>
+    <th>Current Value</th>
+    <th>Status</th>
+    <th>Recommendation</th>
+</tr>
+</thead>
+
+<tbody>
+{% for check in report.security.checks %}
+<tr>
+    <td>{{ check.check }}</td>
+    <td>{{ check.current }}</td>
+    <td>
+        <span class="security-status {{ check.status }}">
+            {{ check.status }}
+        </span>
+    </td>
+    <td>{{ check.recommendation }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+
+<p class="audit-note">
+    Assessment based on configurable local policy.
+    This report does not constitute CIS certification.
+</p>

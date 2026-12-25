@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux Infrastructure Report</title>
+<style>
+{% include "dashboard.css" %}
+</style>
+</head>
+
+<body>
+
+<h1>Linux Infrastructure Dashboard</h1>
+
+<p>{{ report.hostname }} | {{ report.os }}</p>
+<p>Generated: {{ report.timestamp }}</p>
+
+<div class="grid">
+
+    <div class="card">
+        CPU
+        <div class="value">{{ report.cpu_count }} vCPU</div>
+    </div>
+
+    <div class="card">
+        Memory Usage
+        <div class="value {{ report.memory.status }}">
+            {{ report.memory.usage_percent }}%
+        </div>
+        <div class="progress">
+            <div class="progress-bar {{ report.memory.status }}"
+                 style="width: {{ report.memory.usage_percent }}%">
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        Failed Services
+        <div class="value {{ 'CRITICAL' if report.failed_services else 'OK' }}">
+            {{ report.failed_services | length }}
+        </div>
+    </div>
+
+    <div class="card">
+        SELinux
+        <div class="value">{{ report.selinux }}</div>
+    </div>
+
+</div>
+
+<h2>System Information</h2>
+
+<pre>Kernel: {{ report.kernel }}
+Architecture: {{ report.architecture }}
+Uptime: {{ report.uptime }}
+Load Average: {{ report.load_average }}</pre>
+
+<h2>Disk Usage</h2>
+
+<table>
+<thead>
+<tr>
+    <th>Device</th>
+    <th>Filesystem</th>
+    <th>Mount Point</th>
+    <th>Available</th>
+    <th>Usage</th>
+    <th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+{% for disk in report.disks %}
+<tr>
+    <td>{{ disk.device }}</td>
+    <td>{{ disk.filesystem }}</td>
+    <td>{{ disk.mount }}</td>
+    <td>{{ disk.available_mb }} MB</td>
+    <td>
+        {{ disk.usage_percent }}%
+        <div class="progress">
+            <div class="progress-bar {{ disk.status }}"
+                 style="width: {{ disk.usage_percent }}%">
+            </div>
+        </div>
+    </td>
+    <td class="{{ disk.status }}">{{ disk.status }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+
+<h2>Inode Usage</h2>
+<pre>{{ report.inodes }}</pre>
+
+<h2>Failed Services</h2>
+<pre>{{ report.failed_services | join('\n') or 'No failed services' }}</pre>
+
+<h2>Network Interfaces</h2>
+<pre>{{ report.network_interfaces }}</pre>
+
+<h2>Listening Ports</h2>
+<pre>{{ report.listening_ports }}</pre>
+
+{% include "security.html.j2" %}
+
+<footer>
+    Linux Infrastructure Automation | System Health Report
+</footer>
+
+</body>
+</html>
